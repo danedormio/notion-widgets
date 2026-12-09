@@ -5,62 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dane Dormio · Photo carousel</title>
 <style>
-:root{color-scheme:light dark;--frame:#f2f5f3;--text:#25342b;--button:#f4f7f5;--hover:#e1eee6;--border:#788b7e;--focus:#146840}
-@media(prefers-color-scheme:dark){:root{--frame:#202a24;--text:#edf7ef;--button:#283a30;--hover:#394f42;--border:#91a79a;--focus:#b1efd0}}
-*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--text);font:14px/1.4 system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:0 4px 4px}
-.stage{height:min(380px,76vw);height:min(380px,76vw,max(44px,calc(100dvh - 60px)));border-radius:9px;overflow:hidden;background:var(--frame)}
-img{display:block;width:100%;height:100%;object-fit:contain}[hidden]{display:none!important}
-.controls{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:7px}
-button{font:inherit;font-weight:650;min-height:44px;min-width:44px;padding:0 10px;color:inherit;background:var(--button);border:1px solid var(--border);border-radius:8px;cursor:pointer}
-button:hover{background:var(--hover)}button:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
-.arrow{font-size:20px}.toggle{min-width:66px}.count{min-width:38px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+:root{color-scheme:light dark;--frame:#f2f5f3;--focus:#146840}
+@media(prefers-color-scheme:dark){:root{--frame:#202a24;--focus:#b1efd0}}
+*{box-sizing:border-box}body{margin:0;background:transparent}main{max-width:720px;margin:auto}
+.stage{display:block;width:100%;height:min(380px,82vw);height:min(380px,82vw,100dvh);position:relative;overflow:hidden;border:0;border-radius:9px;padding:0;background:var(--frame);touch-action:manipulation;cursor:pointer}
+.stage:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.stage img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .22s ease}
+.stage img.active{opacity:1}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
 </style>
 </head>
 <body>
-<main aria-label="Photos of Dane Dormio" aria-roledescription="carousel">
-<div class="stage" id="photos">
-<img src="assets/photos/dane-lakeside.svg" alt="Dane smiling beside a lake">
-<img hidden src="assets/photos/dane-leading-group.svg" alt="Dane leading a group movement session from the stage; photo by Epic Photojournalism">
-<img hidden src="assets/photos/dane-blue-shirt.svg" alt="Dane in a blue shirt outside in the sunshine">
-</div>
-<div class="controls" hidden>
-<button type="button" class="toggle" aria-label="Pause automatic photo rotation" aria-controls="photos">Pause</button>
-<button type="button" class="arrow previous" aria-label="Previous photo" aria-controls="photos">&#8249;</button>
-<span class="count" aria-live="off" aria-atomic="true">1 / 3</span>
-<button type="button" class="arrow next" aria-label="Next photo" aria-controls="photos">&#8250;</button>
-</div>
+<main aria-label="Photos of Dane Dormio">
+<button class="stage" type="button" aria-label="Dane smiling beside a lake. Pause photo rotation.">
+<img class="active" src="assets/photos/dane-lakeside.svg" alt="Dane smiling beside a lake">
+<img aria-hidden="true" src="assets/photos/dane-leading-group.svg" alt="Dane leading a group movement session from the stage; photo by Epic Photojournalism">
+<img aria-hidden="true" src="assets/photos/dane-blue-shirt.svg" alt="Dane in a blue shirt outside in the sunshine">
+<img aria-hidden="true" src="assets/photos/dane-open-palm.svg" alt="Dane holding up his open palm; photo by Epic Photojournalism">
+<img aria-hidden="true" src="assets/photos/dane-mural.svg" alt="Dane standing in front of a Wizard of Oz mural">
+</button>
 </main>
 <script>
-const carousel = document.querySelector('main');
-const images = [...carousel.querySelectorAll('img')];
-const count = carousel.querySelector('.count');
-const toggle = carousel.querySelector('.toggle');
+const stage = document.querySelector('.stage');
+const photos = [...stage.querySelectorAll('img')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let index = 0, playing = !motion.matches, hovered = false, timer;
-function show(offset) {
-  images[index].hidden = true;
-  index = (index + offset + images.length) % images.length;
-  images[index].hidden = false;
-  count.textContent = `${index + 1} / ${images.length}`;
+let index = 0, playing = !motion.matches, timer;
+function label(){stage.setAttribute('aria-label', `${photos[index].alt}. ${playing ? 'Pause' : 'Start'} photo rotation.`);}
+function next(){
+  const candidate = (index + 1) % photos.length;
+  if (!photos[candidate].complete || !photos[candidate].naturalWidth) return;
+  photos[index].classList.remove('active');
+  photos[index].setAttribute('aria-hidden','true');
+  index = candidate;
+  photos[index].classList.add('active');
+  photos[index].removeAttribute('aria-hidden');
+  label();
 }
-function sync() {
-  clearInterval(timer);
-  toggle.textContent = playing ? 'Pause' : 'Play';
-  toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Start'} automatic photo rotation`);
-  count.setAttribute('aria-live', playing ? 'off' : 'polite');
-  if (playing && !hovered && !document.hidden) timer = setInterval(() => show(1), 5500);
+function sync(){
+  clearInterval(timer); label();
+  if (playing && !document.hidden) timer=setInterval(next,2500);
 }
-function step(offset) { playing = false; sync(); show(offset); }
-carousel.querySelector('.previous').addEventListener('click', () => step(-1));
-carousel.querySelector('.next').addEventListener('click', () => step(1));
-toggle.addEventListener('click', () => { playing = !playing; sync(); });
-carousel.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { playing = false; sync(); } });
-carousel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; sync(); } });
-carousel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; sync(); } });
-motion.addEventListener('change', e => { if (e.matches) { playing = false; sync(); } });
-document.addEventListener('visibilitychange', sync);
-carousel.querySelector('.controls').hidden = false;
+stage.addEventListener('click',()=>{playing=!playing;sync();});
+motion.addEventListener('change',()=>{playing=!motion.matches;sync();});
+document.addEventListener('visibilitychange',sync);
 sync();
 </script>
 </body>
