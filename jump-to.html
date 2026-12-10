@@ -7,14 +7,18 @@
 <style>
 :root{color-scheme:light dark;--text:#25342b;--focus:#146840}
 @media(prefers-color-scheme:dark){:root{--text:#edf7ef;--focus:#b1efd0}}
-*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--text);font:14px/1.4 system-ui,sans-serif}
-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 clamp(8px,3vw,22px);padding:2px 6px}
-a{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;color:var(--text);font-weight:750;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;align-items:center;background:transparent;color:var(--text);font:14px/1.4 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 clamp(6px,2.4vw,22px);padding:2px 6px}
+a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;padding:0 3px;color:var(--text);font-weight:750;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:430px){nav{column-gap:4px}}
+@media(max-width:370px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0}}
 a:hover{text-decoration-thickness:2px}a:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-radius:3px}
 </style>
 </head>
 <body>
 <nav aria-label="Jump to a section">
+<a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d806f8df7dfc023714810">Intro</a>
+<a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d8057a289d93100b34dda">Method</a>
 <a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d806f8df7dfc023714810">About</a>
 <a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d8026af51fdaa9d07c82a">Join</a>
 <a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d80e2b325f6578a3afee2">Coaching</a>
@@ -28,7 +32,6 @@ try {
   const customHost = ['mindbodymastery.academy', 'www.mindbodymastery.academy'].includes(parentPage.hostname);
   const notionSite = parentPage.hostname.endsWith('.notion.site');
   if (parentPage.protocol === 'https:' && (customHost || notionSite)) {
-    // The custom-domain entry point is the homepage; public Notion hosts can also route by page ID.
     const path = customHost || parentPage.pathname.includes(homepageId) ? parentPage.pathname : `/${homepageId}`;
     for (const link of document.querySelectorAll('nav a')) {
       const section = new URL(link.href).hash;
