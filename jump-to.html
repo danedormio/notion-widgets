@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump to a section · MindBody Mastery Academy</title>
+<style>
+:root{color-scheme:light dark;--text:#25342b;--muted:#465a4e;--surface:#f4f7f5;--hover:#e1eee6;--edge:#788b7e;--focus:#146840}
+@media(prefers-color-scheme:dark){:root{--text:#edf7ef;--muted:#bad0c1;--surface:#283a30;--hover:#394f42;--edge:#91a79a;--focus:#b1efd0}}
+*{box-sizing:border-box}body{margin:0;background:transparent;color:var(--text);font:14px/1.4 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:5px 6px}
+.label{font-weight:650;color:var(--muted);padding:0 5px}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:8px;color:var(--text);background:var(--surface);text-decoration:none;font-weight:650;white-space:nowrap}
+a:hover{background:var(--hover);text-decoration:underline}a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav aria-label="Jump to a section">
+<span class="label" aria-hidden="true">Jump to:</span>
+<a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d80fd8ee9fc5194643b3a">About</a>
+<a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d8026af51fdaa9d07c82a">Join</a>
+<a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d80e2b325f6578a3afee2">Coaching</a>
+<a target="_top" href="https://app.notion.com/p/danedormio/MindBody-Mastery-Academy-High-Performance-Coaching-For-Sustainable-Success-59a8e1bd3763409f9df4b7220b5e4982?source=copy_link#43204771655d80f6b5c7cc4d67d4b1fb">Blueprint</a>
+</nav>
+<script>
+// Keep published-site visitors on the host page rather than sending them to the editor.
+const homepageId = '59a8e1bd3763409f9df4b7220b5e4982';
+try {
+  const parentPage = new URL(document.referrer || window.location.ancestorOrigins?.[0]);
+  const customHost = ['mindbodymastery.academy', 'www.mindbodymastery.academy'].includes(parentPage.hostname);
+  const notionSite = parentPage.hostname.endsWith('.notion.site');
+  if (parentPage.protocol === 'https:' && (customHost || notionSite)) {
+    // The custom-domain entry point is the homepage; public Notion hosts can also route by page ID.
+    const path = customHost || parentPage.pathname.includes(homepageId) ? parentPage.pathname : `/${homepageId}`;
+    for (const link of document.querySelectorAll('nav a')) {
+      const section = new URL(link.href).hash;
+      link.href = new URL(path + section, parentPage.origin).href;
+    }
+  }
+} catch { /* Keep the copied Notion links if the parent URL is unavailable. */ }
+</script>
+</body>
+</html>
