@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Membership rates</title><style>*{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#222b26;background:#fff}.panel{padding:clamp(16px,4vw,32px);border:1px solid #c4d6cb;border-radius:12px;background:#f2f7f3}.eyebrow{margin:0 0 12px;font-weight:750;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#305e46}p{margin:0 0 12px;max-width:69ch}p:last-child{margin-bottom:0}blockquote{margin:0 0 14px;font-size:clamp(19px,3vw,25px);line-height:1.4;font-weight:600}figure{margin:0}figcaption{font-size:14px;color:#365448}table{border-collapse:collapse;width:100%;max-width:620px;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:8px 8px 8px 0;border-bottom:1px solid #c4d6cb;vertical-align:top}tr:last-child td{border-bottom:0}th{font-size:14px;color:#365448}td:last-child{font-weight:700}table+p{margin-top:14px}@media(prefers-color-scheme:dark){body{color:#eff8f1;background:#191919}.panel{background:#202c25;border-color:#496456}.eyebrow,figcaption,th{color:#b4dfc3}td,th{border-color:#496456}}</style><main class="panel"><p>There are <strong>15 introductory spots</strong> across three rates. You keep the rate you sign up at for as long as you remain a member.</p><table aria-label="Membership pricing tiers"><thead><tr><th scope="col">Introductory spots</th><th scope="col">Monthly rate</th></tr></thead><tbody><tr><td>First 5</td><td>$250</td></tr><tr><td>Next 5</td><td>$350</td></tr><tr><td>Next 5</td><td>$450</td></tr><tr><td>After the 15 introductory spots</td><td>$550 regular rate for new members</td></tr></tbody></table><p>At the $250 tier, it’s <strong>$1 to start your 14-day trial</strong>, then <strong>$250 every 30 days</strong> unless you cancel. Starting a trial claims an introductory spot. You’ll see the available rate and terms at checkout.</p></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump Start Special · Membership rates</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light dark;--page:#fff;--ink:#222b26;--panel:#f2f7f3;--muted:#365448;--line:#aec8b7;--brand:#215537;--button:#245a3d;--button-ink:#fff;--banner:#e4efe7}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.panel{padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+p{margin:0 0 12px;max-width:66ch}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.eyebrow{margin:0 0 4px;color:var(--brand);font-size:14px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+h1{margin:0 0 4px;font-size:clamp(23px,4vw,31px);line-height:1.15;letter-spacing:-.02em}
+.terms{margin:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border-radius:8px;background:var(--button);color:var(--button-ink);font-weight:700;text-decoration:none}
+.cta:hover{text-decoration:underline}.cta:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.rate-lock{margin:16px 0 12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{color:var(--muted);font-size:14px;font-weight:700}
+tbody th{font-weight:600}tbody td:nth-child(2){font-weight:750;white-space:nowrap}
+tr[data-active]{background:var(--banner)}tbody tr:last-child>*{border-bottom:0}
+.marker{display:block;color:var(--muted);font-size:14px;font-weight:600}
+.note{margin:10px 0 0;color:var(--muted);font-size:14px}
+@media(min-width:560px){.marker{display:inline;margin-left:6px}.panel{padding:24px}}
+@media(min-width:800px){.rate-lock,.note{max-width:none}}
+@media(max-width:420px){th,td{padding:6px}.cta{width:100%}}
+@media(prefers-color-scheme:dark){html{--page:#191919;--ink:#eff8f1;--panel:#202c25;--muted:#c4daca;--line:#577565;--brand:#b4dfc3;--button:#b7e5c7;--button-ink:#173e28;--banner:#2a4033}}
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="offer">
+    <div>
+      <p class="eyebrow" id="offer-label">Current introductory offer</p>
+      <h1 id="offer-title">$1 today for a 14-day trial</h1>
+      <p class="terms" id="offer-terms">Then <strong>$250 every 30 days</strong> unless you cancel.</p>
+    </div>
+    <a class="cta" href="https://shop.offerlab.com/stacks/NPMPPJ/steps/jxVeMN" target="_blank" rel="noopener noreferrer">Join the monthly membership <span aria-hidden="true">&nbsp;→</span></a>
+  </div>
+  <p class="rate-lock"><strong>15 introductory spots across three rates.</strong> Keep your signup rate for as long as you remain a member.</p>
+  <table aria-label="Membership pricing tiers and spots remaining">
+    <thead><tr><th scope="col">Tier</th><th scope="col">Monthly rate</th><th scope="col">Spots left</th></tr></thead>
+    <tbody>
+      <!-- Manually update only the counts in the third column (e.g. 5/5 → 4/5). The first tier with spots left is shown as open now. -->
+      <tr data-intro data-active><th scope="row">First 5 <span class="marker">Open now</span></th><td>$250</td><td class="remaining">5/5</td></tr>
+      <tr data-intro><th scope="row">Next 5 <span class="marker">Upcoming</span></th><td>$350</td><td class="remaining">5/5</td></tr>
+      <tr data-intro><th scope="row">Final 5 <span class="marker">Upcoming</span></th><td>$450</td><td class="remaining">5/5</td></tr>
+      <tr id="regular"><th scope="row">Regular rate <span class="marker" hidden>Open now</span></th><td>$550</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><span id="trial-note">Starting a trial claims one introductory spot. </span>Confirm the available rate and terms at checkout.</p>
+</main>
+<script>
+const intro = [...document.querySelectorAll('[data-intro]')];
+const remaining = intro.map(row => /^([0-5])\/5$/.exec(row.querySelector('.remaining').textContent.trim()));
+if (remaining.every(Boolean)) {
+  const open = remaining.findIndex(count => Number(count[1]) > 0);
+  intro.forEach((row, i) => {
+    row.toggleAttribute('data-active', i === open);
+    row.querySelector('.marker').textContent = i === open ? 'Open now' : Number(remaining[i][1]) === 0 ? 'Filled' : 'Upcoming';
+  });
+  const regular = document.getElementById('regular');
+  if (open === -1) {
+    regular.setAttribute('data-active', '');
+    regular.querySelector('.marker').hidden = false;
+    document.getElementById('offer-label').textContent = 'Current membership rate';
+  }
+  if (open !== 0) {
+    const price = (open === -1 ? regular : intro[open]).cells[1].textContent.trim();
+    document.getElementById('offer-title').textContent = `${price} monthly`;
+    document.getElementById('offer-terms').hidden = true;
+    document.getElementById('trial-note').hidden = true;
+  }
+}
+</script>
+</body>
+</html>
