@@ -5,50 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jump Start Special · Membership rates</title>
 <style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{color-scheme:light dark;--page:#fff;--ink:#222b26;--panel:#f2f7f3;--muted:#365448;--line:#aec8b7;--brand:#215537;--button:#245a3d;--button-ink:#fff;--banner:#e4efe7}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-.panel{padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-p{margin:0 0 12px;max-width:66ch}
-.offer{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-.eyebrow{margin:0 0 4px;color:var(--brand);font-size:14px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
-.offer-kicker{display:flex;align-items:center;gap:7px;margin:0 0 4px}.offer-kicker .eyebrow{margin:0}
-.icon{width:18px;height:18px;flex:none}
-.bolt{width:24px;height:24px;padding:4px;border-radius:50%;background:#fff0c8;color:#79510a}
-h1{margin:0 0 4px;font-size:clamp(23px,4vw,31px);line-height:1.15;letter-spacing:-.02em}
-.terms{margin:0}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border-radius:8px;background:var(--button);color:var(--button-ink);font-weight:700;text-decoration:none}
-.cta:hover{text-decoration:underline}.cta:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
-.rate-lock{display:flex;align-items:baseline;gap:8px;margin:16px 0 12px}.rate-lock .icon{align-self:flex-start;margin-top:3px;color:var(--brand)}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-thead th{color:var(--muted);font-size:14px;font-weight:700}
-tbody th{font-weight:600}tbody td:nth-child(2){font-weight:750;white-space:nowrap}
-tr[data-active]{background:var(--banner)}tbody tr:last-child>*{border-bottom:0}
-.marker{display:block;color:var(--muted);font-size:14px;font-weight:600}
-.spot-dots{display:inline-flex;gap:3px;margin-inline-start:8px;vertical-align:middle;color:var(--muted);white-space:nowrap}
-.spot-dots i{width:6px;height:6px;border:1px solid currentColor;border-radius:50%}
-.spot-dots .available{background:currentColor}tr[data-active] .spot-dots{color:var(--brand)}
-@media(max-width:420px){.spot-dots{display:flex;margin:2px 0 1px}}
-.note{margin:10px 0 0;color:var(--muted);font-size:14px}
-@media(min-width:560px){.marker{display:inline;margin-left:6px}.panel{padding:24px}}
-@media(min-width:800px){.rate-lock,.note{max-width:none}}
-@media(max-width:420px){th,td{padding:6px}.cta{width:100%}}
-@media(prefers-color-scheme:dark){html{--page:#191919;--ink:#eff8f1;--panel:#202c25;--muted:#c4daca;--line:#577565;--brand:#b4dfc3;--button:#b7e5c7;--button-ink:#173e28;--banner:#2a4033}.bolt{background:#47381b;color:#ffdc85}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{color-scheme:light dark;--page:#fff;--ink:#30231e;--panel:#fff8ed;--muted:#634838;--line:#d9b89f;--orange:#9a400f;--red:#9b2f27;--button:#9b2f27;--button-ink:#fff;--gold:#ffebad;--price:#fff0dd}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+.panel{padding:clamp(14px,2vw,18px);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:12px;background:var(--panel)}
+p,h1{margin:0}.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:8px}
+.offer-kicker{display:flex;align-items:flex-start;gap:8px}.icon{width:18px;height:18px;flex:none}.bolt{width:30px;height:30px;padding:5px;border-radius:50%;background:var(--gold);color:var(--ink)}
+h1{font-size:clamp(22px,3.5vw,32px);line-height:1.1;letter-spacing:-.025em}h1 span{display:block;margin-top:4px;color:var(--orange);font-size:14px;letter-spacing:.055em;text-transform:uppercase}
+.availability{margin:12px 0 6px;font-weight:800;color:var(--red)}.rate-lock{display:flex;align-items:flex-start;gap:7px;color:var(--muted)}.rate-lock .icon{margin-top:3px;color:var(--orange)}
+.price{padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--price)}.trial{font-size:clamp(18px,2.5vw,22px);font-weight:800;line-height:1.2}.terms{margin:5px 0 9px}.terms strong{color:var(--red);font-size:1.25em}.terms del{color:var(--muted);white-space:nowrap}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:8px;background:var(--button);color:var(--button-ink);font-weight:700;text-decoration:none;text-align:center}.cta:hover{text-decoration:underline}.cta:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:left}th,td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}thead th{color:var(--muted);font-size:14px}tbody th{font-weight:650}tbody td:nth-child(2){font-weight:750;white-space:nowrap}tr[data-active]{background:var(--gold)}tbody tr:last-child>*{border-bottom:0}
+.marker{display:inline;margin-left:6px;color:var(--muted);font-size:14px;font-weight:600}.spot-dots{display:inline-flex;gap:3px;margin-inline-start:8px;vertical-align:middle;color:var(--orange);white-space:nowrap}.spot-dots i{width:6px;height:6px;border:1px solid currentColor;border-radius:50%}.spot-dots .available{background:currentColor}
+.note{margin-top:8px;color:var(--muted);font-size:14px}.note>*{display:block;margin-bottom:2px}
+@media(max-width:590px){.offer{grid-template-columns:1fr;gap:12px}}@media(max-width:420px){.cta{width:100%}.marker{display:block;margin-left:0}.spot-dots{margin-inline-start:5px}}@media(max-width:360px){.spot-dots{display:none}}
+@media(prefers-color-scheme:dark){html{--page:#191919;--ink:#fff3e6;--panel:#2b211b;--muted:#eed2b9;--line:#87634e;--orange:#ffbb82;--red:#ff9b8a;--button:#ff9b8a;--button-ink:#3c190f;--gold:#4e3918;--price:#39291c}}
 </style>
 </head>
 <body>
 <main class="panel">
   <div class="offer">
-    <div>
-      <div class="offer-kicker"><svg class="icon bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 2 4 14h7l-.5 8L20 10h-7z"/></svg><p class="eyebrow" id="offer-label">Current introductory offer</p></div>
-      <h1 id="offer-title">$1 today for a 14-day trial</h1>
-      <p class="terms" id="offer-terms">Then <strong>$250 every 30 days</strong> unless you cancel.</p>
+    <div class="details">
+      <div class="offer-kicker"><svg class="icon bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 2 4 14h7l-.5 8L20 10h-7z"/></svg><h1 id="offer-label">Jump Start Special <span>Limited Time Offer</span></h1></div>
+      <p class="availability" id="availability">Only 15 spots available!</p>
+      <p class="rate-lock"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span>Keep your signup rate for as long as you remain a member.</span></p>
     </div>
-    <a class="cta" href="https://shop.offerlab.com/stacks/NPMPPJ/steps/jxVeMN" target="_blank" rel="noopener noreferrer">Join the monthly membership <span aria-hidden="true">&nbsp;→</span></a>
+    <div class="price">
+      <p class="trial">$1 today for a 14-day trial</p>
+      <p class="terms">Then <strong id="monthly-price">$250</strong> <del id="regular-price" aria-label="Regular price: $550">$550</del> every month unless you cancel.</p>
+      <a class="cta" href="https://shop.offerlab.com/stacks/NPMPPJ/steps/jxVeMN" target="_blank" rel="noopener noreferrer">Join the monthly membership <span aria-hidden="true">&nbsp;→</span></a>
+    </div>
   </div>
-  <p class="rate-lock"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span><strong>15 introductory spots across three rates.</strong> Keep your signup rate for as long as you remain a member.</span></p>
   <table aria-label="Membership pricing tiers and spots remaining">
     <thead><tr><th scope="col">Tier</th><th scope="col">Monthly rate</th><th scope="col">Spots left</th></tr></thead>
     <tbody>
@@ -59,7 +46,7 @@ tr[data-active]{background:var(--banner)}tbody tr:last-child>*{border-bottom:0}
       <tr id="regular"><th scope="row">Regular rate <span class="marker" hidden>Open now</span></th><td>$550</td><td>—</td></tr>
     </tbody>
   </table>
-  <p class="note"><span id="trial-note">Starting a trial claims one introductory spot. </span>Confirm the available rate and terms at checkout.</p>
+  <p class="note"><em id="trial-note">Starting a trial claims one of the special-offer spots.</em><span>The AI coach isn’t available during the trial. You’ll get access after your first monthly payment.</span>Confirm the available rate and terms at checkout.</p>
 </main>
 <script>
 const intro = [...document.querySelectorAll('[data-intro]')];
@@ -81,16 +68,17 @@ if (remaining.every(Boolean)) {
     row.querySelector('.marker').textContent = i === open ? 'Open now' : count === 0 ? 'Filled' : 'Upcoming';
   });
   const regular = document.getElementById('regular');
+  const price = (open === -1 ? regular : intro[open]).cells[1].textContent.trim();
+  const available = remaining.reduce((total, count) => total + Number(count[1]), 0);
+  document.getElementById('monthly-price').textContent = price;
+  document.getElementById('availability').textContent = `Only ${available} ${available === 1 ? 'spot' : 'spots'} available!`;
   if (open === -1) {
     regular.setAttribute('data-active', '');
     regular.querySelector('.marker').hidden = false;
-    document.getElementById('offer-label').textContent = 'Current membership rate';
-  }
-  if (open !== 0) {
-    const price = (open === -1 ? regular : intro[open]).cells[1].textContent.trim();
-    document.getElementById('offer-title').textContent = `${price} monthly`;
-    document.getElementById('offer-terms').hidden = true;
-    document.getElementById('trial-note').hidden = true;
+    document.getElementById('offer-label').textContent = 'Mentee Membership';
+    for (const id of ['availability', 'regular-price', 'trial-note']) {
+      document.getElementById(id).hidden = true;
+    }
   }
 }
 </script>
