@@ -13,6 +13,7 @@ body{margin:0;padding:8px;background:transparent;color:var(--ink);font:16px/1.45
 main{max-width:850px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:clamp(14px,3vw,24px)}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
 h1{font-size:clamp(24px,4vw,32px);letter-spacing:-.035em;line-height:1.12;margin:0}
+.as-of{font-size:14px;letter-spacing:normal;font-weight:500;color:var(--muted)}
 .zone{font-weight:700;font-size:14px;border-radius:20px;color:var(--accent);background:var(--tag);padding:5px 11px;white-space:nowrap}
 .week{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .day{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:start;gap:6px 12px;padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
@@ -21,13 +22,13 @@ ul.sessions{list-style:none;padding:0;margin:0;display:grid;gap:3px}
 .sessions li{display:grid;grid-template-columns:144px minmax(0,1fr);gap:6px 12px}
 .time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.65}
 .name{font-size:15px;font-weight:650;line-height:1.5}
-@media(max-width:540px){.day{grid-template-columns:1fr;padding:7px 9px;gap:3px}.sessions li{grid-template-columns:130px minmax(0,1fr);gap:8px}.name{overflow-wrap:anywhere}}
+@media(max-width:540px){header{align-items:flex-start}h1{flex:1}.as-of{display:block;margin-top:4px}.day{grid-template-columns:1fr;padding:7px 9px;gap:3px}.sessions li{grid-template-columns:130px minmax(0,1fr);gap:8px}.name{overflow-wrap:anywhere}}
 @media(max-width:335px){.sessions li{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
 <main aria-labelledby="title">
-<header><h1 id="title">Weekly schedule</h1><span class="zone">Central Time</span></header>
+<header><h1 id="title">Weekly schedule<span class="as-of" id="as-of"></span></h1><span class="zone">Central Time</span></header>
 <ul class="week" role="list">
 <li class="day"><h2>Monday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Weekly Accountability Meeting (WAM)</span></li><li><span class="time">7:30–8:30 PM</span><span class="name">Kung Focus Classroom</span></li></ul></li>
 <li class="day"><h2>Tuesday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Open Office Hours</span></li><li><span class="time">7:30–8:30 PM</span><span class="name">Virtual Dojo</span></li></ul></li>
@@ -36,5 +37,19 @@ ul.sessions{list-style:none;padding:0;margin:0;display:grid;gap:3px}
 <li class="day"><h2>Friday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Open Office Hours</span></li></ul></li>
 </ul>
 </main>
+<script>
+const formatDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago', month: 'long', day: 'numeric', year: 'numeric'
+});
+const asOf = document.getElementById('as-of');
+function updateDate() {
+  asOf.textContent = ' (current as of ' + formatDate.format(new Date()) + ')';
+}
+updateDate();
+setInterval(updateDate, 60000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateDate();
+});
+</script>
 </body>
 </html>
