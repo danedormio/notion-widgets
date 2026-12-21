@@ -6,50 +6,133 @@
 <meta name="color-scheme" content="light dark">
 <title>Weekly schedule | MindBody Mastery Academy</title>
 <style>
-:root{color-scheme:light dark;--ink:#172c33;--muted:#486169;--surface:#f4f9f8;--card:#fff;--line:#d7e6e2;--accent:#006455;--tag:#e2f2ec}
-@media(prefers-color-scheme:dark){:root{--ink:#eef7f5;--muted:#bdceca;--surface:#182623;--card:#202f2b;--line:#435b54;--accent:#a5e5ce;--tag:#2d463c}}
+:root{color-scheme:light dark;--ink:#172945;--muted:#435675;--surface:#eff5fc;--card:#fff;--line:#d5e1f1;--accent:#214e8c;--gold-ink:#785008;--gold-bg:#fff0bd;--focus:#255fa8}
+@media(prefers-color-scheme:dark){:root{--ink:#eef4ff;--muted:#b7c8e3;--surface:#17243a;--card:#1d2e48;--line:#3b5172;--accent:#aecdff;--gold-ink:#ffe087;--gold-bg:#4a3816;--focus:#acd0ff}}
 *{box-sizing:border-box}
 body{margin:0;padding:8px;background:transparent;color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-main{max-width:850px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:clamp(14px,3vw,24px)}
-header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
-h1{font-size:clamp(24px,4vw,32px);letter-spacing:-.035em;line-height:1.12;margin:0}
-.as-of{font-size:14px;letter-spacing:normal;font-weight:500;color:var(--muted)}
-.zone{font-weight:700;font-size:14px;border-radius:20px;color:var(--accent);background:var(--tag);padding:5px 11px;white-space:nowrap}
+main{max-width:900px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:clamp(14px,3vw,24px)}
+header{display:grid;gap:12px;margin-bottom:16px}
+h1{font-size:clamp(20px,3vw,28px);font-weight:750;line-height:1.28;margin:0;letter-spacing:-.025em;text-wrap:pretty}
+.as-of{font:inherit;font-style:italic;font-weight:550}
+.as-of time{color:var(--gold-ink);background:var(--gold-bg);border-radius:5px;padding:0 .21em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.zone-control{display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--accent)}
+.zone-control[hidden]{display:none}
+select{min-height:44px;max-width:100%;width:min(100%,290px);padding:5px 10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--muted);border-radius:8px}
+select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .week{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.day{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:start;gap:6px 12px;padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.day{display:grid;grid-template-columns:115px minmax(0,1fr);align-items:start;gap:6px 12px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
 h2{font-size:15px;margin:0;color:var(--accent);line-height:1.5}
-ul.sessions{list-style:none;padding:0;margin:0;display:grid;gap:3px}
-.sessions li{display:grid;grid-template-columns:144px minmax(0,1fr);gap:6px 12px}
-.time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.65}
-.name{font-size:15px;font-weight:650;line-height:1.5}
-@media(max-width:540px){header{align-items:flex-start}h1{flex:1}.as-of{display:block;margin-top:4px}.day{grid-template-columns:1fr;padding:7px 9px;gap:3px}.sessions li{grid-template-columns:130px minmax(0,1fr);gap:8px}.name{overflow-wrap:anywhere}}
-@media(max-width:335px){.sessions li{grid-template-columns:1fr;gap:0}}
+.sessions{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.sessions li{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px}
+.time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;line-height:1.65}
+.name{font-size:15px;font-weight:650;line-height:1.5;overflow-wrap:anywhere;display:flex;gap:6px}.symbol{flex:none}
+@media(max-width:590px){.day{grid-template-columns:1fr;padding:7px 9px;gap:3px}.sessions li{grid-template-columns:130px minmax(0,1fr);gap:6px}}
+@media(max-width:350px){.sessions li{grid-template-columns:1fr;gap:1px}}
 </style>
 </head>
 <body>
 <main aria-labelledby="title">
-<header><h1 id="title">Weekly schedule<span class="as-of" id="as-of"></span></h1><span class="zone">Central Time</span></header>
-<ul class="week" role="list">
-<li class="day"><h2>Monday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Weekly Accountability Meeting (WAM)</span></li><li><span class="time">7:30–8:30 PM</span><span class="name">Kung Focus Classroom</span></li></ul></li>
-<li class="day"><h2>Tuesday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Open Office Hours</span></li><li><span class="time">7:30–8:30 PM</span><span class="name">Virtual Dojo</span></li></ul></li>
-<li class="day"><h2>Wednesday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Open Office Hours</span></li><li><span class="time">7:30–8:30 PM</span><span class="name">Kung Focus Classroom</span></li></ul></li>
-<li class="day"><h2>Thursday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Open Office Hours</span></li><li><span class="time">7:30–8:30 PM</span><span class="name">Virtual Dojo</span></li></ul></li>
-<li class="day"><h2>Friday</h2><ul class="sessions" role="list"><li><span class="time">11:00 AM–12:00 PM</span><span class="name">Open Office Hours</span></li></ul></li>
+<header><h1 id="title">Weekly schedule<span class="as-of" id="as-of" hidden> (current as of <time id="today"></time>)</span></h1>
+<div id="zone-control" class="zone-control" hidden><label for="zone"><span aria-hidden="true">🌐</span> Time zone</label><select id="zone"></select></div><noscript>Times shown in Central Time.</noscript></header>
+<ul class="week" id="week" role="list" aria-live="polite">
+<li class="day"><h2>Monday</h2><ul class="sessions" role="list"><li data-start="11:00" data-end="12:00"><span class="time">11:00 AM–12:00 PM</span><span class="name"><span class="symbol" aria-hidden="true">🎯</span><span class="session-title">Weekly Accountability Meeting (WAM)</span></span></li><li data-start="19:30" data-end="20:30"><span class="time">7:30–8:30 PM</span><span class="name"><span class="symbol" aria-hidden="true">🧠</span><span class="session-title">Kung Focus Classroom</span></span></li></ul></li>
+<li class="day"><h2>Tuesday</h2><ul class="sessions" role="list"><li data-start="11:00" data-end="12:00"><span class="time">11:00 AM–12:00 PM</span><span class="name"><span class="symbol" aria-hidden="true">💬</span><span class="session-title">Open Office Hours</span></span></li><li data-start="19:30" data-end="20:30"><span class="time">7:30–8:30 PM</span><span class="name"><span class="symbol" aria-hidden="true">🥋</span><span class="session-title">Virtual Dojo</span></span></li></ul></li>
+<li class="day"><h2>Wednesday</h2><ul class="sessions" role="list"><li data-start="11:00" data-end="12:00"><span class="time">11:00 AM–12:00 PM</span><span class="name"><span class="symbol" aria-hidden="true">💬</span><span class="session-title">Open Office Hours</span></span></li><li data-start="19:30" data-end="20:30"><span class="time">7:30–8:30 PM</span><span class="name"><span class="symbol" aria-hidden="true">🧠</span><span class="session-title">Kung Focus Classroom</span></span></li></ul></li>
+<li class="day"><h2>Thursday</h2><ul class="sessions" role="list"><li data-start="11:00" data-end="12:00"><span class="time">11:00 AM–12:00 PM</span><span class="name"><span class="symbol" aria-hidden="true">💬</span><span class="session-title">Open Office Hours</span></span></li><li data-start="19:30" data-end="20:30"><span class="time">7:30–8:30 PM</span><span class="name"><span class="symbol" aria-hidden="true">🥋</span><span class="session-title">Virtual Dojo</span></span></li></ul></li>
+<li class="day"><h2>Friday</h2><ul class="sessions" role="list"><li data-start="11:00" data-end="12:00"><span class="time">11:00 AM–12:00 PM</span><span class="name"><span class="symbol" aria-hidden="true">💬</span><span class="session-title">Open Office Hours</span></span></li></ul></li>
 </ul>
 </main>
 <script>
-const formatDate = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Chicago', month: 'long', day: 'numeric', year: 'numeric'
-});
-const asOf = document.getElementById('as-of');
-function updateDate() {
-  asOf.textContent = ' (current as of ' + formatDate.format(new Date()) + ')';
+const CENTRAL = 'America/Chicago';
+const DAY = 86400000;
+const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const week = document.getElementById('week');
+const zone = document.getElementById('zone');
+const data = Array.from(week.children).flatMap((day, i) =>
+  Array.from(day.querySelectorAll('[data-start]')).map(row => ({
+    day:i, start:row.dataset.start, end:row.dataset.end,
+    name:row.querySelector('.session-title').textContent,
+    symbol:row.querySelector('.symbol').textContent
+  })));
+const common = new Map([
+  [CENTRAL,'Central Time (Chicago)'],['America/New_York','Eastern Time (New York)'],
+  ['America/Denver','Mountain Time (Denver)'],['America/Phoenix','Arizona (Phoenix)'],
+  ['America/Los_Angeles','Pacific Time (Los Angeles)'],['America/Anchorage','Alaska (Anchorage)'],
+  ['Pacific/Honolulu','Hawaii (Honolulu)'],['Etc/UTC','Coordinated Universal Time (UTC)']
+]);
+const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const available = new Set([...common.keys(), ...(Intl.supportedValuesOf?.('timeZone') ?? [
+  'Europe/London','Europe/Paris','Asia/Dubai','Asia/Kolkata','Asia/Singapore','Asia/Tokyo','Australia/Sydney','Pacific/Auckland'
+])]);
+if (local) available.add(local);
+function option(parent, value, label) { const o = new Option(label,value); parent.append(o); }
+option(zone,CENTRAL,common.get(CENTRAL));
+if (local && local !== CENTRAL) option(zone,local,`My time zone (${local.replaceAll('_',' ')})`);
+const top = document.createElement('optgroup'); top.label='Common time zones'; zone.append(top);
+for (const [id,label] of common) if (id !== CENTRAL && id !== local) option(top,id,label);
+const all = document.createElement('optgroup'); all.label='All time zones'; zone.append(all);
+for (const id of [...available].sort()) if (id !== local && !common.has(id)) option(all,id,id.replaceAll('_',' '));
+let chosen = CENTRAL;
+try { const saved=localStorage.getItem('mbma-schedule-zone'); if (available.has(saved)) chosen=saved; } catch {}
+zone.value=chosen;
+const localParts = new Map();
+function wall(instant, tz) {
+  if (!localParts.has(tz)) localParts.set(tz, new Intl.DateTimeFormat('en-CA',{
+    timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  }));
+  const p=Object.fromEntries(localParts.get(tz).formatToParts(instant).map(x=>[x.type,x.value]));
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);
 }
-updateDate();
-setInterval(updateDate, 60000);
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) updateDate();
-});
+function weekday(ms) {return (new Date(ms).getUTCDay()+6)%7;}
+function toInstant(date, hhmm) {
+  const [h,m]=hhmm.split(':').map(Number);
+  const target=date+(h*60+m)*60000;
+  let guess=target;
+  for (let i=0;i<4;i++) { const d=target-wall(guess,CENTRAL); if (!d) break; guess+=d; }
+  return guess;
+}
+const displayDate=new Intl.DateTimeFormat('en-US',{timeZone:CENTRAL,month:'long',day:'numeric',year:'numeric'});
+let lastDate='';
+function make(tag,text,klass) {const el=document.createElement(tag); if (text) el.textContent=text; if (klass) el.className=klass; return el;}
+function refresh(force=false) {
+  const now=new Date(), today=displayDate.format(now);
+  if (!force && today===lastDate) return;
+  lastDate=today;
+  const date=document.getElementById('today');date.textContent=today;
+  document.getElementById('as-of').hidden=false;
+  const centralDay=Math.floor(wall(now,CENTRAL)/DAY)*DAY;
+  const monday=centralDay-weekday(centralDay)*DAY;
+  const format=new Intl.DateTimeFormat('en-US',{timeZone:chosen,hour:'numeric',minute:'2-digit'});
+  const groups=Array.from({length:7},()=>[]);
+  for (const item of data) {
+    const start=toInstant(monday+item.day*DAY,item.start);
+    const end=toInstant(monday+item.day*DAY,item.end);
+    const a=wall(start,chosen), b=wall(end,chosen), day=weekday(a);
+    const hours=Math.floor(a/DAY)===Math.floor(b/DAY)
+      ? format.formatRange(start,end)
+      : `${format.format(start)}–${format.format(end)} (${days[weekday(b)].slice(0,3)})`;
+    groups[day].push({...item, hours, sort:a%DAY});
+  }
+  const fragment=document.createDocumentFragment();
+  groups.forEach((items,i)=>{
+    if (!items.length) return;
+    const day=make('li',null,'day'); day.append(make('h2',days[i]));
+    const list=make('ul',null,'sessions'); list.setAttribute('role','list');
+    items.sort((a,b)=>a.sort-b.sort).forEach(item=>{
+      const row=make('li'); const name=make('span',null,'name');
+      const icon=make('span',item.symbol,'symbol'); icon.setAttribute('aria-hidden','true');
+      name.append(icon,make('span',item.name,'session-title'));
+      row.append(make('span',item.hours,'time'),name); list.append(row);
+    });
+    day.append(list); fragment.append(day);
+  });
+  week.replaceChildren(fragment);
+}
+zone.addEventListener('change',()=>{chosen=zone.value;try {localStorage.setItem('mbma-schedule-zone',chosen);}catch{}refresh(true);});
+refresh(true);
+document.getElementById('zone-control').hidden=false;
+setInterval(refresh,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
 </script>
 </body>
 </html>
