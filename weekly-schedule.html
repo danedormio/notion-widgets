@@ -43,6 +43,7 @@ h2{font-size:15px;margin:0;color:var(--accent);line-height:1.5}
 </ul>
 </main>
 <script>
+(() => {
 const CENTRAL = 'America/Chicago';
 const DAY = 86400000;
 const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -109,7 +110,7 @@ function refresh(force=false) {
     const end=toInstant(monday+item.day*DAY,item.end);
     const a=wall(start,chosen), b=wall(end,chosen), day=weekday(a);
     const hours=Math.floor(a/DAY)===Math.floor(b/DAY)
-      ? format.formatRange(start,end)
+      ? (typeof format.formatRange === 'function' ? format.formatRange(start,end) : `${format.format(start)}–${format.format(end)}`)
       : `${format.format(start)}–${format.format(end)} (${days[weekday(b)].slice(0,3)})`;
     groups[day].push({...item, hours, sort:a%DAY});
   }
@@ -133,6 +134,7 @@ refresh(true);
 document.getElementById('zone-control').hidden=false;
 setInterval(refresh,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
+})();
 </script>
 </body>
 </html>
